@@ -131,13 +131,13 @@ svg { flex: none; }
 .hero-facts li { display: flex; gap: 6px; align-items: baseline; }
 .hero-facts b { font-family: var(--f-display); font-size: 20px; color: var(--text); font-variation-settings: "opsz" 36, "SOFT" 100; }
 
-.hero-media { position: relative; padding-left: clamp(0px, 9vw, 120px); }
+.hero-media { position: relative; min-width: 0; }
 
 /* Frames de vídeo */
 .frame { position: relative; overflow: hidden; border-radius: 26px; background: var(--espresso); box-shadow: 0 30px 70px -30px oklch(0.2359 0.0304 50.12 / 0.55), 0 0 0 1px oklch(0.2359 0.0304 50.12 / 0.08); }
 .frame video { width: 100%; height: 100%; object-fit: cover; }
-.frame-hero { aspect-ratio: 4 / 5; }
-.frame-hero video { object-position: 50% 20%; }
+.frame-hero { aspect-ratio: 16 / 9; }
+.frame-hero video { object-fit: contain; }
 .frame-wide { aspect-ratio: 16 / 9; }
 .frame-tag { position: absolute; left: 14px; bottom: 14px; padding: 6px 12px; border-radius: 999px; background: oklch(0.2107 0.0252 49.22 / 0.6); color: oklch(1.0000 0.0000 0.00); font-size: 13px; font-weight: 600; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 
@@ -155,7 +155,7 @@ svg { flex: none; }
 @media (hover: hover) and (pointer: fine) { .sound-btn:hover { background: oklch(0.2107 0.0252 49.22 / 0.85); } .sound-btn[data-state="muted"]:hover { background: var(--cheese-2); } }
 
 /* Trilho de comandas */
-.rail { position: absolute; z-index: 3; left: 0; bottom: 8%; width: 232px; }
+.rail { position: relative; width: 232px; max-width: 100%; margin-inline: auto; }
 .rail-bar { height: 12px; border-radius: 6px; background: linear-gradient(180deg, oklch(0.8694 0.0128 75.36), oklch(0.6949 0.0197 70.14)); box-shadow: 0 4px 10px -4px oklch(0.0000 0.0000 0.00 / 0.4), inset 0 1px 0 oklch(1.0000 0.0000 0.00 / 0.7); position: relative; z-index: 2; }
 .tickets { position: relative; height: 196px; margin-top: -4px; overflow: hidden; }
 .tk {
@@ -184,11 +184,9 @@ svg { flex: none; }
 .js .h-in { opacity: 0; transform: translateY(14px); }
 .js .hero-title .ln > span { transform: translateY(105%); }
 .js .frame-hero { clip-path: inset(8% 8% 8% 8% round 26px); opacity: 0; }
-.js .rail { opacity: 0; transform: translateY(16px); }
 .hero.is-in .h-in { opacity: 1; transform: none; transition: opacity 700ms ease var(--d), transform 900ms var(--ease-out) var(--d); }
 .hero.is-in .hero-title .ln > span { transform: none; transition: transform 1000ms var(--ease-out) var(--d); }
 .hero.is-in .frame-hero { clip-path: inset(0 0 0 0 round 26px); opacity: 1; transition: clip-path 1100ms var(--ease-out) 150ms, opacity 500ms ease 150ms; }
-.hero.is-in .rail { opacity: 1; transform: none; transition: opacity 500ms ease 800ms, transform 700ms var(--ease-out) 800ms; }
 
 /* ==========================================================
    Sections
@@ -284,6 +282,10 @@ a.src { text-decoration: underline; text-underline-offset: 3px; text-decoration-
 .edge-art figcaption { position: absolute; right: 16px; bottom: 16px; padding: 5px 10px; border-radius: 999px; background: oklch(0.2107 0.0252 49.22 / 0.55); color: oklch(1.0000 0.0000 0.00); font-size: 12px; }
 .clickbyclick { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: clamp(32px, 5vw, 72px); align-items: center; margin-top: clamp(64px, 8vw, 112px); padding-top: clamp(48px, 6vw, 80px); border-top: 1px solid var(--line); }
 .cbc-copy p { margin-top: 18px; color: oklch(0.4086 0.0376 56.98); }
+.cbc-media { display: grid; gap: 28px; justify-items: center; min-width: 0; }
+.cbc-media .frame { width: 100%; }
+.cbc-media .rail { width: 280px; }
+.cbc-media .goal-top { gap: 12px; }
 
 /* Quem ensina */
 .teacher { background: var(--espresso); color: var(--cream); }
@@ -446,7 +448,6 @@ label.consent-opt { cursor: pointer; }
   :root { --nav-h: 64px; }
   .hero-grid, .turn-grid, .edge-grid, .clickbyclick, .teacher-grid, .path-grid, .faq, .enroll-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-media { padding-left: 0; max-width: 460px; margin-inline: auto; width: 100%; }
-  .rail { position: relative; left: auto; bottom: auto; width: auto; max-width: 320px; margin: -70px 0 0 -6px; }
   .stats { grid-template-columns: 1fr 1fr; }
   .stat, .stat-big, .stats > .stat:nth-child(2) { grid-column: span 2; }
   .thoughts, .objections { grid-template-columns: 1fr; }

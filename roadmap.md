@@ -1,4 +1,5 @@
 # Tasks
+- [x] Move the founder video to the opening, swap the short presentation into Quem ensina, and place illustrative orders and the 20-order goal by the Facebook video; verify desktop/mobile.
 - [x] Diagnose and fix the current preview/build failure from the latest commits with native static prerendering.
 - [x] Rebuild the home page to match https://pizzaerenda-site.vercel.app/ while preserving existing videos, Kiwify checkout, InitiateCheckout tracking and cookie consent controls.
 - [x] Verify the redesigned page, purchase flow and responsive layout on desktop and mobile.

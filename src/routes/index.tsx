@@ -159,8 +159,7 @@ function Index() {
               </ul>
             </div>
             <div className="hero-media">
-              <VideoFrame video={chamadaVideo} poster={chamadaPoster} hero autoPlay label="Vídeo de abertura do Método Pizza e Renda, 30 segundos" />
-              <TicketRail />
+              <VideoFrame video={fundadorVideo} poster={fundadorPoster} hero autoPlay label="Vídeo da história do fundador" />
             </div>
           </div>
         </section>
@@ -260,14 +259,17 @@ function Index() {
             </div>
             <div className="clickbyclick">
               <div className="cbc-copy" data-reveal=""><h3 className="display h3">A tela real do Facebook, <em>clique por clique.</em></h3><p>Você acompanha cada clique junto com a aula, bem de perto. Veja como esse caminho funciona na prática com o Gil, fundador do método.</p></div>
-              <div data-reveal="" style={delay(80)}><VideoFrame video={meioVideo} poster={meioPoster} label="Gil, fundador do método, explica como funcionam os anúncios para a região, 1 minuto e 50 segundos" /></div>
+              <div className="cbc-media" data-reveal="" style={delay(80)}>
+                <VideoFrame video={meioVideo} poster={meioPoster} label="Gil, fundador do método, explica como funcionam os anúncios para a região, 1 minuto e 50 segundos" />
+                <TicketRail />
+              </div>
             </div>
           </div>
         </section>
 
         <section className="section teacher" id="quem-ensina" aria-labelledby="fundador-title">
           <div className="wrap teacher-grid">
-            <div data-reveal=""><VideoFrame video={fundadorVideo} poster={fundadorPoster} label="Vídeo da história do fundador" /></div>
+            <div data-reveal=""><VideoFrame video={chamadaVideo} poster={chamadaPoster} label="Vídeo de apresentação do Gil, 30 segundos" /></div>
             <div className="teacher-copy">
               <Kicker number="05">Quem ensina</Kicker>
               <h2 id="fundador-title" className="display h2" data-reveal="" style={delay(60)}>Sou o Gil. Antes da pizzaria, <em>eu era CLT.</em></h2>

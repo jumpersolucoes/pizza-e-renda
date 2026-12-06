@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { Route } from "@/routes/index";
 
 const Page = Route.options.component as unknown as () => ReactElement;
-const TOP_VIDEO = "Vídeo de abertura do Método Pizza e Renda, 30 segundos";
+const TOP_VIDEO = "Vídeo da história do fundador";
 
 describe("Primeiro vídeo do topo", () => {
   it("entra produzindo sozinho e começa mudo", () => {
