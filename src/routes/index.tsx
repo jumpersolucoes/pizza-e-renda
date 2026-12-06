@@ -33,6 +33,20 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+const modules = [
+  ["Utensílios", "O que você realmente precisa ter na cozinha para começar, e o que pode deixar para depois?"],
+  ["Primeira compra", "Quanto comprar de ingredientes e embalagens para o volume de pizzas que você pretende produzir?"],
+  ["Preparar a massa", "O que acontece entre misturar os ingredientes e abrir a massa? O papel da sova, da fermentação e do porcionamento."],
+  ["Processar insumos", "O que deixar pronto antes do pedido chegar? Como organizar molhos, queijos e recheios em porções."],
+  ["Rechear e assar", "Como distribuir o recheio e reconhecer o ponto da massa antes de finalizar a pizza para entrega?"],
+  ["Cardápio com 18 sabores", "Como combinar os 18 sabores em um cardápio que facilite a escolha de quem vai pedir?"],
+  ["Planilha de precificação", "Seu preço cobre mais do que os ingredientes? Onde entram embalagem, taxas e a margem que você deseja."],
+  ["Ficha técnica", "Quanto custa cada receita de verdade? O que registrar para acompanhar quantidades, rendimento e custo."],
+  ["Loja no iFood e na 99Food", "O que preparar antes de publicar sua loja: cadastro, perfil e cardápio, conforme a disponibilidade das plataformas na sua região."],
+  ["Tráfego pago", "Como colocar seu cardápio na frente de quem mora perto, com anúncios no Instagram e no Facebook para a sua região."],
+  ["Acompanhamento pelo WhatsApp", "Travou no preparo ou na divulgação? Um pizzaiolo e um gestor de tráfego profissional tiram suas dúvidas."],
+];
+
 const methodSteps = [
   ["Organizar a cozinha", "Escolha os utensílios essenciais e planeje a primeira compra."],
   ["Fazer pizzas na primeira semana", `Seguindo as aulas e praticando, você prepara a massa, recheia e assa suas pizzas já na semana ${learningPlan.preparationWeek}.`],
@@ -258,6 +272,17 @@ function Index() {
               {methodSteps.map(([title, description], index) => <li className="tl" data-reveal="" key={title}><span className="tl-n">{index + 1}</span><div><h3>{title}</h3><p>{description}</p></div></li>)}
               {!learningPlan.salesAreGuaranteed && <li className="tl-note" data-reveal="">As primeiras 20 vendas são uma meta, sem prazo ou resultado garantido. Os pedidos dependem da sua execução e da demanda na sua região.</li>}
             </ol>
+          </div>
+        </section>
+
+        <section className="section menu" id="cardapio">
+          <div className="wrap">
+            <div className="menu-board" data-reveal="">
+              <header className="menu-head"><p className="menu-eyebrow">Método Pizza e Renda</p><h2 className="display menu-title">O cardápio <em>do curso</em></h2><p className="menu-sub">As respostas que você vai encontrar em cada módulo</p></header>
+              <ol className="menu-list">
+                {modules.map(([name, description], index) => <li key={name} className={index === modules.length - 1 ? "m-special" : undefined}><span className="m-n">{String(index + 1).padStart(2, "0")}</span><span className="m-name">{name}</span><i className="m-dots" /><p>{description}</p></li>)}
+              </ol>
+            </div>
           </div>
         </section>
 
