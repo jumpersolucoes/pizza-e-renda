@@ -282,9 +282,9 @@ a.src { text-decoration: underline; text-underline-offset: 3px; text-decoration-
 .edge-art figcaption { position: absolute; right: 16px; bottom: 16px; padding: 5px 10px; border-radius: 999px; background: oklch(0.2107 0.0252 49.22 / 0.55); color: oklch(1.0000 0.0000 0.00); font-size: 12px; }
 .clickbyclick { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: clamp(32px, 5vw, 72px); align-items: center; margin-top: clamp(64px, 8vw, 112px); padding-top: clamp(48px, 6vw, 80px); border-top: 1px solid var(--line); }
 .cbc-copy p { margin-top: 18px; color: oklch(0.4086 0.0376 56.98); }
-.cbc-media { display: grid; gap: 28px; justify-items: center; min-width: 0; }
+.cbc-media { position: relative; min-width: 0; padding-bottom: 100px; }
 .cbc-media .frame { width: 100%; }
-.cbc-media .rail { width: 280px; }
+.cbc-media .rail { position: absolute; z-index: 3; left: 12px; bottom: 0; width: 232px; margin: 0; pointer-events: none; }
 .cbc-media .goal-top { gap: 12px; }
 
 /* Quem ensina */
@@ -460,6 +460,14 @@ label.consent-opt { cursor: pointer; }
 }
 @media (max-width: 560px) {
   body { font-size: 16px; }
+  .cbc-media { padding-bottom: 100px; }
+  .cbc-media .rail { left: 8px; width: 200px; }
+  .cbc-media .tickets { height: 130px; }
+  .cbc-media .tk { padding: 8px 10px 14px; font-size: 9px; }
+  .cbc-media .goal { padding: 9px 10px; }
+  .cbc-media .goal-top { font-size: 8px; gap: 6px; }
+  .cbc-media .goal-top b { font-size: 10px; }
+  .cbc-media .goal-note { font-size: 9px; }
   .hero-title { font-size: clamp(2.6rem, 12.4vw, 3.6rem); }
   .actions .btn { width: 100%; }
   .brand-name { font-size: 17px; }
