@@ -7,7 +7,6 @@ import { CheckoutLink } from "@/components/landing/checkout-link";
 const links = [
   ["O mercado", "#mercado"],
   ["Diferencial", "#diferencial"],
-  ["Quem ensina", "#quem-ensina"],
   ["O curso", "#cardapio"],
   ["Dúvidas", "#duvidas"],
 ];

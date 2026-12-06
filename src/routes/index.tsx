@@ -4,8 +4,6 @@ import { useEffect, type CSSProperties } from "react";
 import logo from "@/assets/logo.png.asset.json";
 import heroVideo from "@/assets/video-hero.mp4.asset.json";
 import heroPoster from "@/assets/video-hero-capa.jpg.asset.json";
-import chamadaVideo from "@/assets/chamada-topo.mp4.asset.json";
-import chamadaPoster from "@/assets/chamada-topo-capa.jpg.asset.json";
 import meioVideo from "@/assets/apresentacao.mp4.asset.json";
 import meioPoster from "@/assets/apresentacao-capa.jpg.asset.json";
 import fundadorVideo from "@/assets/fundador-historia.mp4.asset.json";
@@ -267,21 +265,9 @@ function Index() {
           </div>
         </section>
 
-        <section className="section teacher" id="quem-ensina" aria-labelledby="fundador-title">
-          <div className="wrap teacher-grid">
-            <div data-reveal=""><VideoFrame video={chamadaVideo} poster={chamadaPoster} label="Vídeo de apresentação do Gil, 30 segundos" /></div>
-            <div className="teacher-copy">
-              <Kicker number="05">Quem ensina</Kicker>
-              <h2 id="fundador-title" className="display h2" data-reveal="" style={delay(60)}>Sou o Gil. Antes da pizzaria, <em>eu era CLT.</em></h2>
-              <div className="prose" data-reveal="" style={delay(120)}><p>Conheço a rotina de terminar o expediente e ainda pensar em como aumentar a renda.</p><p>Minha experiência vem de 10 anos de pizzaria e quatro lojas abertas. Foi dessa prática que nasceu o Método Pizza e Renda: um caminho organizado para quem está dando os primeiros passos.</p></div>
-              <ul className="badges" data-reveal="" style={delay(160)}><li><b>Ex-CLT</b></li><li><b>10 anos</b> de pizzaria</li><li><b>4 lojas</b> abertas</li><li>Atendimento no <b>WhatsApp</b></li></ul>
-            </div>
-          </div>
-        </section>
-
         <section className="section path" id="como-funciona">
           <div className="wrap path-grid">
-            <div className="path-intro"><Kicker number="06">Como funciona</Kicker><h2 className="display h2" data-reveal="" style={delay(60)}>Da primeira compra aos <em>primeiros pedidos.</em></h2><p className="lead" data-reveal="" style={delay(120)}>Você entra na plataforma Kiwify, assiste às aulas no seu ritmo e avança uma etapa de cada vez. Surgiu uma dúvida? Chama no WhatsApp e continua de onde parou.</p></div>
+            <div className="path-intro"><Kicker number="05">Como funciona</Kicker><h2 className="display h2" data-reveal="" style={delay(60)}>Da primeira compra aos <em>primeiros pedidos.</em></h2><p className="lead" data-reveal="" style={delay(120)}>Você entra na plataforma Kiwify, assiste às aulas no seu ritmo e avança uma etapa de cada vez. Surgiu uma dúvida? Chama no WhatsApp e continua de onde parou.</p></div>
             <ol className="timeline" data-timeline="" style={{ "--p": 0 } as CSSProperties}>
               {methodSteps.map(([title, description], index) => <li className="tl" data-reveal="" key={title}><span className="tl-n">{index + 1}</span><div><h3>{title}</h3><p>{description}</p></div></li>)}
               {!learningPlan.salesAreGuaranteed && <li className="tl-note" data-reveal="">As primeiras 20 vendas são uma meta, sem prazo ou resultado garantido. Os pedidos dependem da sua execução e da demanda na sua região.</li>}
@@ -302,7 +288,7 @@ function Index() {
 
         <section className="section doubts" id="duvidas">
           <div className="wrap">
-            <div className="section-head"><Kicker number="07">Dúvidas antes de começar</Kicker><h2 className="display h2" data-reveal="" style={delay(60)}>Agora que você conhece o caminho, <em>o que falta para começar?</em></h2></div>
+            <div className="section-head"><Kicker number="06">Dúvidas antes de começar</Kicker><h2 className="display h2" data-reveal="" style={delay(60)}>Agora que você conhece o caminho, <em>o que falta para começar?</em></h2></div>
             <div className="objections">
               {objections.map(([question, answer], index) => <article className="obj" data-reveal="" style={delay(index * 50)} key={question}><span className="obj-n">{String(index + 1).padStart(2, "0")}</span><h3>{question}</h3><p>{answer}</p></article>)}
             </div>

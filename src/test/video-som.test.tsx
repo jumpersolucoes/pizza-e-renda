@@ -7,9 +7,9 @@ import { Route } from "@/routes/index";
 const Page = Route.options.component as unknown as () => ReactElement;
 
 describe("Controles de som dos vídeos", () => {
-  it("oferece o botão Ativar som nos quatro vídeos mantidos", () => {
+  it("oferece o botão Ativar som nos três vídeos mantidos", () => {
     render(<Page />);
-    expect(screen.getAllByRole("button", { name: "Ativar som" })).toHaveLength(4);
+    expect(screen.getAllByRole("button", { name: "Ativar som" })).toHaveLength(3);
   });
 
   it("mantém o vídeo de preparo sem som até a escolha do visitante", () => {
