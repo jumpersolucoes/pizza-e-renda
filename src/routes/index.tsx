@@ -153,7 +153,7 @@ function Index() {
                 <CheckoutLink className="btn btn-red">Quero entrar no método<Arrow /></CheckoutLink>
               </div>
               <ul className="hero-facts h-in" style={delay(480)}>
-                <li><b>12x</b> de R$ 19,90</li><li><b>7 dias</b> de garantia</li><li><b>11</b> módulos</li>
+                {offer.price && <li>{offer.price}</li>}<li><b>7 dias</b> de garantia</li><li><b>11</b> módulos</li>
               </ul>
             </div>
             <div className="hero-media">
@@ -311,7 +311,7 @@ function Index() {
               <div className="ticket-paper">
                 <p className="t-head">Comanda · Sua matrícula</p><p className="t-sub">Método Pizza e Renda</p>
                 <ul className="t-items">{includedItems.map((item) => <li key={item}><span>{item}</span><b>incluído</b></li>)}</ul>
-                {offer.price && <div className="t-total"><span>Total</span><p>{priceParts ? <><small>{priceParts[1]}</small> {priceParts[2]}</> : offer.price}</p></div>}
+                {offer.price && <><div className="t-total"><span>Parcelas</span><p>{priceParts ? <><small>{priceParts[1]}</small> {priceParts[2]}</> : offer.price}</p></div><p className="t-foot">Valor total: {offer.totalPrice}</p></>}
                 <CheckoutLink className="btn btn-red btn-block">Quero entrar no Método Pizza e Renda<Arrow /></CheckoutLink>
                 <p className="t-foot">O valor é do curso. Ingredientes, utensílios, embalagens e anúncios têm custos separados.<br />* Conforme a disponibilidade das plataformas na sua região.</p>
               </div>
